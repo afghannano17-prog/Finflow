@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 4%;
+    --foreground: 240 5% 95%;
+    --card: 240 10% 7%;
+    --card-foreground: 240 5% 95%;
+    --border: 240 8% 15%;
+    --input: 240 8% 15%;
+    --ring: 252 100% 72%;
+    --primary: 252 100% 72%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 8% 15%;
+    --secondary-foreground: 240 5% 65%;
+    --muted: 240 8% 15%;
+    --muted-foreground: 240 5% 55%;
+    --accent: 252 100% 72%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-nf-bg text-foreground font-sans antialiased;
+    background: #0a0a0f;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(17, 17, 24, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(42, 42, 56, 0.6);
+  }
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(124, 111, 255, 0.15);
+  }
+  .glow-teal {
+    box-shadow: 0 0 20px rgba(0, 212, 168, 0.15);
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #7c6fff, #ff6b9d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nf-card {
+    @apply bg-nf-surface border border-nf-border rounded-xl;
+  }
+  .nf-card-hover {
+    @apply nf-card transition-all duration-200 hover:border-nf-border2 hover:bg-nf-surface2;
+  }
+  .nf-btn-primary {
+    @apply bg-nf-purple hover:bg-purple-500 text-white font-semibold text-sm px-4 py-2 rounded-lg transition-all duration-150 active:scale-95;
+  }
+  .nf-btn-ghost {
+    @apply bg-transparent hover:bg-nf-surface2 text-muted-foreground hover:text-foreground font-medium text-sm px-4 py-2 rounded-lg transition-all duration-150;
+  }
+  .step-badge {
+    @apply inline-flex items-center gap-1.5 text-xs font-mono px-2 py-1 rounded-full;
+  }
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a2a38; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #353548; }
